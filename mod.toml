@@ -1,8 +1,8 @@
 schema_version = 3
 id = "trail-code"
-name = "Trail Code"
-version = "2.0.2"
-summary = "Adds a short, source-attributed code map from a private workspace snapshot before a turn."
+name = "Trail Code for Overseer"
+version = "2.0.3"
+summary = "Unofficial. Runs trailhq/Trail-Code to add a short code map, with its sources, before a turn."
 homepage = "https://github.com/trailhq/Trail-Code"
 
 [sources.node]               # the runtime: Node.js v24.22.2 (LTS) for Apple silicon
