@@ -1,0 +1,35 @@
+schema_version = 3
+id = "trail-code"
+name = "Trail Code"
+version = "2.0.2"
+summary = "Adds a short, source-attributed code map from a private workspace snapshot before a turn."
+homepage = "https://github.com/trailhq/Trail-Code"
+
+[sources.node]               # the runtime: Node.js v24.22.2 (LTS) for Apple silicon
+url = "https://nodejs.org/dist/v24.22.2/node-v24.22.2-darwin-arm64.tar.gz"
+sha256 = "aa9549349e47dffaa42dcf95d6e06ade8c4bdafc980979883b88767670df385a"
+unpack = "tar.gz"
+platform = "macos-arm64"
+
+[build]
+kind = "pnpm"                # Overseer's own pinned pnpm installs the lock, offline, in the sandbox
+node = "node"
+# Trail Code's published package, @nanonets/graft 0.21.1 (the v0.21.1 tag), from npm
+package = { name = "@nanonets/graft", version = "0.21.1", integrity = "sha512-0CSgoGx+FyzgCkFDhM94pvPnYaTU9jL19BixqMmZ0eyQK618GINPHhQ5Xtto7LcHdNiBGl5RFQcwJob6Mxq4nA==" }
+lock = { source = "self", file = "pnpm-lock.yaml" }    # every dependency, by version and integrity
+audit = { source = "self", file = "pnpm-audit.json" }  # pnpm audit of exactly that lock: no high or critical
+scripts = ["tree-sitter", "tree-sitter-go", "tree-sitter-java", "tree-sitter-javascript",
+  "tree-sitter-kotlin", "tree-sitter-php", "tree-sitter-python", "tree-sitter-swift",
+  "tree-sitter-typescript", "@davisvaughan/tree-sitter-r"]
+skip_scripts = ["@nanonets/graft", "tree-sitter-cli"]
+
+[permissions]
+workspace = "snapshot"
+
+[[hooks.turn]]
+action = "run"
+interpreter = { source = "node", file = "bin/node" }
+file = "context.mjs"         # the adapter: runs Trail's index and query, prints {"text": "..."}
+args = ["${build}", "${workspace}"]
+output = "text"
+timeout_ms = 90000

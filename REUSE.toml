@@ -1,0 +1,17 @@
+version = 1
+SPDX-PackageName = "overseer-mod-trail-code"
+SPDX-PackageSupplier = "STATION 42 INTERACTIVE LLC"
+
+# The licence and copyright of every file in the repository, checked by `reuse lint`.
+[[annotations]]
+path = "**"
+precedence = "override"
+SPDX-FileCopyrightText = "STATION 42 INTERACTIVE LLC"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+# Trail Code's own licence text, as upstream publishes it.
+[[annotations]]
+path = "LICENSE-TRAIL-CODE"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Context Graph Engine contributors"
+SPDX-License-Identifier = "MIT"
