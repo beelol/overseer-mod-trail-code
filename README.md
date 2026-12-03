@@ -1,8 +1,10 @@
 # Overseer mod for Trail Code (unofficial)
 
-[Trail Code](https://github.com/trailhq/Trail-Code) is a separate project by its own authors. This mod connects it to Overseer. It is not made, endorsed by or affiliated with that project.
+[Trail Code](https://github.com/trailhq/Trail-Code) is a separate project by its own authors. This mod connects it to [Overseer](https://beelol.github.io/overseer-site/), a Mac app for running coding agents. The mod is not made, endorsed by or affiliated with that project.
 
-A recipe for Overseer: before a turn it adds a short, source-attributed code map that upstream [Trail Code](https://github.com/trailhq/Trail-Code) makes from a private snapshot of the workspace. `mod.toml` pins Trail Code's published package (`@nanonets/graft`) by version and integrity, and Overseer builds it from npm with its own pinned pnpm. This repository holds only the recipe, the adapter script, and the lock and audit of the package's dependencies.
+This mod is a recipe: before a turn it adds a short, source-attributed code map that upstream [Trail Code](https://github.com/trailhq/Trail-Code) makes from a private snapshot of the workspace. `mod.toml` pins Trail Code's published package (`@nanonets/graft`) by version and integrity, and Overseer builds it from npm with its own pinned pnpm. This repository holds only the recipe, the adapter script, and the lock and audit of the package's dependencies.
+
+To install it, open the Mods menu in Overseer, choose **Install from GitHub…** and enter `github.com/beelol/overseer-mod-trail-code@v2.0.3`.
 
 ## License
 
