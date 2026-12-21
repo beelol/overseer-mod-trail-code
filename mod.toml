@@ -1,13 +1,13 @@
 schema_version = 3
 id = "trail-code"
 name = "Trail Code for Overseer"
-version = "2.0.3"
+version = "2.0.4"
 summary = "Unofficial. Runs trailhq/Trail-Code to add a short code map, with its sources, before a turn."
 homepage = "https://github.com/trailhq/Trail-Code"
 
-[sources.node]               # the runtime: Node.js v24.22.2 (LTS) for Apple silicon
-url = "https://nodejs.org/dist/v24.22.2/node-v24.22.2-darwin-arm64.tar.gz"
-sha256 = "aa9549349e47dffaa42dcf95d6e06ade8c4bdafc980979883b88767670df385a"
+[sources.node]               # the runtime: Node.js v24.24.0 (LTS) for Apple silicon
+url = "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.gz"
+sha256 = "a729e07b7a04780eaf657544ab0a6d6c25a64a06f835cbc4caf50d9fe4126e14"
 unpack = "tar.gz"
 platform = "macos-arm64"
 
